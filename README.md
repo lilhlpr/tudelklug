@@ -1,4 +1,4 @@
-# Tudelklug 📚
+# Tudelklug 🦉
 
 Ein kleiner Vokabeltrainer fürs Handy. Er läuft komplett im Browser, ohne Server und ohne Anmeldung.
 
