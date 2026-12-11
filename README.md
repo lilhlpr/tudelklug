@@ -1,4 +1,4 @@
-# Englisch-Vokabeltrainer 📚
+# Tudelklug 📚
 
 Ein kleiner Vokabeltrainer fürs Handy. Er läuft komplett im Browser, ohne Server und ohne Anmeldung.
 
@@ -18,20 +18,20 @@ vokabeln/           eine Datei pro Vokabelliste
 
 ## Auf GitHub Pages veröffentlichen
 
-1. Auf github.com ein neues Repository anlegen, z. B. `vokabeltrainer`, auf **Public** stellen.
+1. Auf github.com ein neues Repository anlegen, z. B. `tudelklug`, auf **Public** stellen.
 2. **Add file → Upload files** wählen und den *Inhalt* dieses Ordners hineinziehen (`index.html` muss ganz oben liegen, nicht in einem Unterordner). **Commit changes** klicken.
 3. **Settings → Pages**: unter „Build and deployment“ **Deploy from a branch** wählen, Branch **main**, Ordner **/ (root)**, **Save**.
-4. Nach ein bis zwei Minuten läuft der Trainer unter `https://DEIN-NAME.github.io/vokabeltrainer/`.
+4. Nach ein bis zwei Minuten läuft der Trainer unter `https://DEIN-NAME.github.io/tudelklug/`.
 
 Tipp fürs Handy: Seite öffnen und im Browser-Menü „Zum Startbildschirm hinzufügen“ wählen.
 
 ## Neue Vokabelliste hinzufügen
 
-1. Die Datei `vokabeln/s196-199.js` kopieren, z. B. als `unit3.js`.
+1. Die Datei `vokabeln/at-home.js` kopieren, z. B. als `lektion2.js`.
 2. `id` (eindeutig, ohne Leerzeichen), `titel`, `emoji` und die Wörter anpassen.
 3. In `index.html` eine Zeile ergänzen, über der Zeile mit `app.js`:
    ```html
-   <script src="vokabeln/unit3.js"></script>
+   <script src="vokabeln/lektion2.js"></script>
    ```
 
 Aufbau einer Liste:
@@ -66,6 +66,6 @@ Im Schwer-Modus gelten automatisch auch diese Schreibweisen als richtig:
 - ohne `sth.`, `sb.`, `etwas`, `sich` („find sth. out“ → „find out“)
 - `ae`, `oe`, `ue`, `ss` statt `ä`, `ö`, `ü`, `ß`
 
-`labels` kann bei einem einzelnen Wort oder bei der ganzen Liste stehen. In `vokabeln/s196-199.js` nutzen es die unregelmäßigen Verben: Gezeigt wird die Grundform, gesucht die simple-past-Form (oder umgekehrt). Im Leicht-Modus werden Verben nur mit anderen Verben als Auswahl gemischt.
+`labels` kann bei einem einzelnen Wort oder bei der ganzen Liste stehen. Beispiel für unregelmäßige Verben: `{ de: "take (nehmen)", en: "took", labels: { en: "Simple past", de: "Grundform" } }`. Im Leicht-Modus werden solche Wörter nur untereinander als Auswahl gemischt.
 
 Achtung: Ändert man bei einem Wort den englischen Text oder die `id` einer Liste, fangen die Sterne für dieses Wort wieder bei null an.

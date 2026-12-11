@@ -1,4 +1,4 @@
-/* Englisch-Vokabeltrainer
+/* Tudelklug – Englisch-Vokabeltrainer
    Die Vokabeln kommen aus den Dateien im Ordner vokabeln/ (window.VOKABELN).
    Eine Runde fragt alle Wörter der ausgewählten Listen ab. */
 "use strict";
@@ -6,9 +6,9 @@
 const LISTS = (window.VOKABELN || []).filter(l => l && l.id && Array.isArray(l.woerter) && l.woerter.length);
 const LIST_BY_ID = Object.fromEntries(LISTS.map(l => [l.id, l]));
 const MAX_STARS = 3;
-const KEY_STARS = "vokabeltrainer-sterne-v1";
-const KEY_SETTINGS = "vokabeltrainer-einstellungen-v1";
-const KEY_ROUND = "vokabeltrainer-runde-v1";
+const KEY_STARS = "tudelklug-sterne-v1";
+const KEY_SETTINGS = "tudelklug-einstellungen-v1";
+const KEY_ROUND = "tudelklug-runde-v1";
 const $ = id => document.getElementById(id);
 
 /* ---------- Speicher (klappt auch, wenn der Browser nichts speichern darf) ---------- */
@@ -45,7 +45,7 @@ function norm(s) {
   return String(s).toLowerCase()
     .replace(/[’‘`´]/g, "'")
     .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
-    .replace(/\bsth\./g, "something").replace(/\bsb\./g, "somebody").replace(/\bjm\./g, "jemandem").replace(/\betw\./g, "etwas")
+    .replace(/\bsth\./g, "something").replace(/\bsb\./g, "somebody").replace(/\bjm\./g, "jemandem").replace(/\bjn\./g, "jemanden").replace(/\betw\./g, "etwas")
     .replace(/…|\.\.\./g, " ")
     .replace(/[?!.,;:"()\/]/g, " ")
     .replace(/-/g, "")
@@ -69,7 +69,7 @@ function variants(raw, extra) {
       add(f);
       add(f.replace(/\([^)]*\)/g, " "));
       add(f.replace(/[()]/g, ""));
-      const short = f.replace(/\b(sth|sb|jm|etw)\.\s*/g, "").replace(/\b(etwas|something|somebody|jemandem|jemanden|sich)\s+/gi, "");
+      const short = f.replace(/\b(sth|sb|jm|jn|etw)\.\s*/g, "").replace(/\b(etwas|something|somebody|jemandem|jemanden|sich)\s+/gi, "");
       add(short);
       add(short.replace(/\([^)]*\)/g, " "));
     }
